@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zonas Profundas - Mistérios do Oceano</title>
+    <link rel="stylesheet" href="style.css">
+      <!-- Bibliotecas -->
+  <script defer src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.8.0/dist/tf.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+
+  <!-- Script principal -->
+  <script defer src="script.js"></script>
+</head>
+<body>
+    <header>
+        <h1>🌊 Zonas Profundas</h1>
+        <p>Descubra os segredos ocultos nas profundezas do oceano</p>
+    </header>
+
+    <nav>
+        <button id="abrirIA">🤖 IA de Reconhecimento</button>
+        <button id="btnAbrirChatbot">💬 Chat-bot</button>
+    </nav>
+    <section class="intro">
+        <h2>O Fascinante Mundo Submarino</h2>
+        <p>
+            As profundezas do oceano escondem criaturas e fenômenos que desafiam nossa imaginação. 
+            Explore conosco curiosidades sobre os animais e mistérios das zonas mais profundas do mar.
+        </p>
+    </section>
+
+    <section class="curiosidades">
+        <h2>🐙 Curiosidades do Fundo do Mar</h2>
+
+        <div class="card">
+            <img src="static/20251111_1606_Lula Colossal Realista_simple_compose_01k9t4vr7bfs8rd311dev9bgqh.png" alt="Lula colossal">
+            <h3>Lula Colossal</h3>
+            <p>É uma das maiores criaturas das profundezas, podendo chegar a mais de 14 metros de comprimento. 
+            Seus olhos são do tamanho de bolas de basquete!</p>
+        </div>
+
+        <div class="card">
+            <img src="static/20251111_1609_Peixe Pescador Realista_simple_compose_01k9t51wejegs8ekwb48hsc5bm.png" alt="Peixe-pescador">
+            <h3>Peixe-Pescador</h3>
+            <p>Este peixe usa uma isca bioluminescente na cabeça para atrair presas na escuridão total das profundezas.</p>
+        </div>
+
+        <div class="card">
+            <img src="static/20251111_1622_Lula Vampiro Realista_simple_compose_01k9t5t8r3f16v7pz8txktm9t2 (1).png" alt="Lula vampiro-do-inferno">
+            <h3>Lula Vampiro-do-Inferno</h3>
+            <p>Apesar do nome assustador, é uma criatura pacífica que vive a 900 metros de profundidade e brilha no escuro.</p>
+        </div>
+    </section>
+
+    <section class="misterios">
+        <h2>🌌 Mistérios das Profundezas</h2>
+        <ul>
+            <li>O “Som Bloop” — um misterioso ruído captado em 1997 que ainda intriga cientistas.</li>
+            <li>Mais de 80% do oceano permanece inexplorado.</li>
+            <li>Existem lagos e rios submersos no fundo do mar, com água mais densa e salgada.</li>
+        </ul>
+    </section>
+
+    <footer>
+        <p>© 2025 Zonas Profundas | Criado com 💙 e curiosidade</p>
+    </footer>
+
+    <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
+<df-messenger
+  intent="WELCOME"
+  chat-title="Robert"
+  agent-id="d396cafd-0d12-4f5a-bed2-ddbb355260d5"
+  language-code="pt-br"
+></df-messenger>
+
+  <!-- Modal da câmera (inicialmente escondido) -->
+  <div id="cameraModal" class="modal" aria-hidden="true" style="display:none;">
+    <div class="modal-content">
+      <button id="fecharModal" class="botao-fechar" title="Fechar">❌</button>
+      <h2 class="modal-title">Reconhecimento Facial</h2>
+      <div class="video-wrap">
+        <video id="video" autoplay muted playsinline></video>
+      </div>
+      <div class="controls">
+        <button id="tirarFoto" class="botao-foto" title="Tirar foto">📸</button>
+      </div>
+      <p id="modalStatus" class="modal-status">Aguardando...</p>
+      <canvas id="fotoCanvas" style="display:none;"></canvas>
+    </div>
+  </div>
+
+</body>
+</html>
